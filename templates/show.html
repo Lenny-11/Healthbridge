@@ -1,0 +1,46 @@
+{% extends 'starter-page.html' %}
+
+{% load static %}
+
+
+{%block content%}
+
+<h1 class="text-center">All Appointments</h1>
+<table class="table table border-1 table-dark">
+    <tr>
+        <th>Name</th>
+        <th>Email Address</th>
+        <th>Phone</th>
+        <th>Date and Time</th>
+        <th>Doctor</th>
+        <th>Department</th>
+        <th>Message</th>
+        <th>Actions</th>
+
+    {% for appointment in allappointments %}
+        <tr>
+            <td>{{appointment.name}}</td>
+            <td>{{appointment.email}}</td>
+            <td>{{appointment.phone}}</td>
+            <td>{{appointment.date}}</td>
+            <td>{{appointment.doctor}}</td>
+            <td>{{appointment.message}}</td>
+             <td>
+                 <a href="/edit/{{appointment.id}}" class="btn btn-warning">Edit</a>
+                 <a href="/delete/{{appointment.id}}" class="btn btn-danger">Delete</a>
+
+             </td>
+       </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No appointments found</td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+
+
+{% endblock %}
+
+
